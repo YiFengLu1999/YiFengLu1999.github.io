@@ -34,7 +34,7 @@ body_class: ilya-page
     <article class="ilya-talk {% if note %}ilya-talk-ready{% endif %}">
       <div class="ilya-talk-date">{{ item.date }}<small>{{ item.venue }}</small></div>
       <div><span class="ilya-status">{% if note %}<span data-lang="en">NOTE PUBLISHED · EN / 中文</span><span data-lang="zh">笔记已发布 · 中英双语</span>{% else %}<span data-lang="en">ON THE READING DESK</span><span data-lang="zh">待整理笔记</span>{% endif %}</span><h3>{{ item.title }}</h3>
-      {% if note %}<p data-lang="en">Why can next-token prediction teach us more? An illustrated guide to compression, generalization and linear probes.</p><p data-lang="zh">为什么猜下一个词能学到更多？从压缩走向泛化与线性探针的图文笔记。</p>{% endif %}
+      {% if note %}<p data-lang="en">{{ note.subtitle_en }}</p><p data-lang="zh">{{ note.subtitle }}</p>{% endif %}
       <div class="ilya-links">{% if note %}<a class="ilya-read" href="{{ note.url | relative_url }}"><span data-lang="en">Read the note</span><span data-lang="zh">阅读笔记</span> ↗</a>{% endif %}<a href="{{ item.source }}"><span data-lang="en">Event source</span><span data-lang="zh">活动来源</span> ↗</a></div></div>
     </article>{% endfor %}
   </section>

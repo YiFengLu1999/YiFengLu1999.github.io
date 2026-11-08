@@ -1,6 +1,4 @@
 {
-  "checked": "2026-11-07",
-  "source_note": "generalization",
   "items": [
     {
       "id": "linear-readout",
@@ -37,7 +35,9 @@
           "title": "Kutluozen et al. · Is a Linear Probe Evidence of a Linear Representation? (2026)",
           "url": "https://arxiv.org/abs/2610.22655"
         }
-      ]
+      ],
+      "source_note": "generalization",
+      "checked": "2026-11-07"
     },
     {
       "id": "prediction-objectives",
@@ -70,7 +70,9 @@
           "title": "He et al. · Masked Autoencoders Are Scalable Vision Learners (2021)",
           "url": "https://arxiv.org/abs/2111.06377"
         }
-      ]
+      ],
+      "source_note": "generalization",
+      "checked": "2026-11-07"
     },
     {
       "id": "finite-compute",
@@ -103,7 +105,45 @@
           "title": "Shaw et al. · Bridging Kolmogorov Complexity and Deep Learning (ICLR 2026)",
           "url": "https://arxiv.org/abs/2509.22445"
         }
+      ],
+      "source_note": "generalization",
+      "checked": "2026-11-07"
+    },
+    {
+      "id": "self-correction",
+      "topic": "04 / SELF-CORRECTION",
+      "anchor": "self-correction",
+      "source_note": "seq2seq-decade",
+      "checked": "2026-11-08",
+      "en": {
+        "title": "When does self-correction make an answer more reliable?",
+        "origin": "Our question, prompted by the talk’s Q&A",
+        "question": "How does a model know its revision is better?",
+        "importance": "More inference-time compute is useful only if it improves the result.",
+        "context": "Our notes record Ilya discussing self-correction as a possible way to reduce hallucinations. The question here is our formulation, not his exact wording.",
+        "status": "Task-specific evidence · broader reliability to investigate",
+        "update": "SCoRe (2024) reports improved self-correction on math and coding tasks using multi-turn reinforcement learning. This predates the talk and does not establish reliable correction on general factual questions.",
+        "remaining": "Without an easily checked answer, which feedback and training make revisions consistently improve accuracy?",
+        "location": "Does another attempt make an answer more reliable?"
+      },
+      "zh": {
+        "title": "自我纠错，什么时候能让答案更可靠？",
+        "origin": "由演讲问答引出的本站问题",
+        "question": "模型凭什么知道自己改对了？",
+        "importance": "增加推理计算，最终需要体现为结果更好。",
+        "context": "笔记记录了 Ilya 将自我纠错视为减少幻觉的可能方向。这里的问法是本站提炼，并非他的原话。",
+        "status": "已有特定任务证据 · 更广泛的可靠性待研究",
+        "update": "SCoRe（2024）通过多轮强化学习改善了数学与代码任务上的自我纠错。它早于这场演讲，也没有证明一般事实问题上的可靠纠错。",
+        "remaining": "没有容易核对的答案时，什么反馈、什么训练能让修改稳定地提高正确率？",
+        "location": "多想一次，能否更可靠"
+      },
+      "refs": [
+        {
+          "title": "Kumar et al. · Training Language Models to Self-Correct via Reinforcement Learning (2024)",
+          "url": "https://arxiv.org/abs/2409.12917"
+        }
       ]
     }
-  ]
+  ],
+  "updated": "2026-11-08"
 }
