@@ -22,6 +22,12 @@ body.reading-page {
   margin: 0 auto;
   padding: clamp(96px, 9vw, 136px) 0 40px;
 }
+.reading-start {
+  margin: 0 0 12px;
+  color: #596070;
+  font-size: 14px;
+  line-height: 1.5;
+}
 .reading-heading {
   display: flex;
   align-items: baseline;

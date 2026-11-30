@@ -7,6 +7,7 @@ body_class: reading-page
 <link rel="stylesheet" href="{{ '/css/reading.css' | relative_url }}">
 {% assign books = site.data.reading | sort: 'finished' | reverse %}
 <main class="reading-log">
+  <p class="reading-start">记录开始于 <time datetime="2026-11-30">2026 年 11 月 30 日</time></p>
   <header class="reading-heading">
     <h1>{{ page.title }}</h1>
     <span>已读 <b>{{ books.size }}</b> 本</span>
