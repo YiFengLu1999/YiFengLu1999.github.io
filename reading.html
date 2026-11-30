@@ -1,22 +1,29 @@
 ---
-layout: page
+layout: default
 title: 阅读记录
 permalink: /reading/
-header-img: img/post-bg-desk.jpg
-sidebar: false
-footer-widgets: false
+body_class: reading-page
 ---
-
-<main aria-label="已读书目">
-  {% assign books = site.data.reading | sort: 'finished' | reverse %}
+<link rel="stylesheet" href="{{ '/css/reading.css' | relative_url }}">
+{% assign books = site.data.reading | sort: 'finished' | reverse %}
+<main class="reading-log">
+  <header class="reading-heading">
+    <h1>{{ page.title }}</h1>
+    <span>已读 <b>{{ books.size }}</b> 本</span>
+  </header>
   {% for book in books %}
-  <article class="post-preview">
-    <p class="post-meta"><time datetime="{{ book.finished }}">{{ book.finished | date: "%Y 年 %-m 月 %-d 日" }}</time>读完</p>
-    <h2 class="post-title">{% if book.url %}<a href="{{ book.url | escape }}">《{{ book.title | escape }}》</a>{% else %}《{{ book.title | escape }}》{% endif %}</h2>
-    {% if book.original_title %}<p><cite>{{ book.original_title | escape }}</cite></p>{% endif %}
-    <p>{{ book.author | escape }}</p>
-    {% if book.summary %}<p>{{ book.summary | escape }}</p>{% endif %}
+  <article class="reading-entry{% unless book.cover %} reading-text-only{% endunless %}">
+    {% if book.cover %}
+    <div class="reading-plate"><img src="{{ book.cover | relative_url }}" alt="《{{ book.title | escape }}》封面"></div>
+    {% endif %}
+    <div class="reading-details">
+      <p class="reading-date"><time datetime="{{ book.finished }}">{{ book.finished | date: "%Y 年 %-m 月 %-d 日" }}</time>读完</p>
+      <h2>{% if book.url %}<a href="{{ book.url | escape }}">{{ book.title | escape }}</a>{% else %}{{ book.title | escape }}{% endif %}</h2>
+      {% if book.original_title %}<p class="reading-original"><cite>{{ book.original_title | escape }}</cite></p>{% endif %}
+      <p class="reading-author">{{ book.author | escape }}</p>
+      {% if book.summary %}<p class="reading-summary">{{ book.summary | escape }}</p>{% endif %}
+      {% if book.url %}<a class="reading-link" href="{{ book.url | escape }}" aria-label="在豆瓣读书查看《{{ book.title | escape }}》">在豆瓣读书查看</a>{% endif %}
+    </div>
   </article>
-  {% unless forloop.last %}<hr>{% endunless %}
   {% endfor %}
 </main>
