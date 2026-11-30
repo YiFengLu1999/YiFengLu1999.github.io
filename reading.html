@@ -1,0 +1,22 @@
+---
+layout: page
+title: 阅读记录
+permalink: /reading/
+header-img: img/post-bg-desk.jpg
+sidebar: false
+footer-widgets: false
+---
+
+<main aria-label="已读书目">
+  {% assign books = site.data.reading | sort: 'finished' | reverse %}
+  {% for book in books %}
+  <article class="post-preview">
+    <p class="post-meta"><time datetime="{{ book.finished }}">{{ book.finished | date: "%Y 年 %-m 月 %-d 日" }}</time>读完</p>
+    <h2 class="post-title">{% if book.url %}<a href="{{ book.url | escape }}">《{{ book.title | escape }}》</a>{% else %}《{{ book.title | escape }}》{% endif %}</h2>
+    {% if book.original_title %}<p><cite>{{ book.original_title | escape }}</cite></p>{% endif %}
+    <p>{{ book.author | escape }}</p>
+    {% if book.summary %}<p>{{ book.summary | escape }}</p>{% endif %}
+  </article>
+  {% unless forloop.last %}<hr>{% endunless %}
+  {% endfor %}
+</main>
