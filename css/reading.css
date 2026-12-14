@@ -70,7 +70,7 @@ body.reading-page {
 .reading-entry p { margin: 0; }
 .reading-date { color: var(--indigo); font-size: 14px; letter-spacing: .06em; }
 .reading-date time { margin-right: .6em; }
-.reading-entry h2 { font-size: clamp(38px, 4vw, 60px); margin: 15px 0 6px; }
+.reading-entry h2 { font-size: clamp(38px, 4vw, 60px); margin: 15px 0 6px; text-wrap: balance; }
 .reading-entry h2 a { color: inherit; }
 .reading-original { font: italic 20px/1.4 Georgia, serif; color: #525968; text-wrap: pretty; }
 .reading-entry .reading-author { margin-top: 18px; font-size: 15px; }
